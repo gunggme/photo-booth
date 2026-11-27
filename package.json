@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
+    "booth": "node start-all.js",
     "dev": "node --watch server.js"
   },
   "engines": {

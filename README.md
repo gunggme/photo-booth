@@ -145,6 +145,18 @@ $env:PUBLIC_BASE_URL="https://photo.내도메인.com"
 npm start
 ```
 
+#### 터미널 하나로 켜기
+
+`config.yml`까지 만들었다면, 터널과 서버를 한 번에 켤 수 있다.
+
+```sh
+npm run booth
+```
+
+- 외부 주소(`PUBLIC_BASE_URL`)는 `config.yml`의 `hostname`에서 자동으로 읽는다.
+- cloudflared 실행 파일은 `CLOUDFLARED` 환경 변수에 넣은 경로를 먼저 쓰고, 없으면 다운로드 폴더의 `cloudflared-windows-amd64.exe`, 그다음 PATH에서 찾는다.
+- 터널 로그는 `[tunnel]`이 붙어서 같은 창에 나온다. `Ctrl+C` 한 번이면 둘 다 꺼진다.
+
 부팅할 때 터널이 자동으로 뜨게 하려면 Cloudflare Zero Trust 대시보드(Networks → Tunnels)에서 터널을 만들고, 거기서 보여주는 `cloudflared service install <토큰>` 명령을 관리자 권한 터미널에서 실행하는 쪽이 간단하다. 이 경우 주소 연결(Public Hostname)도 대시보드에서 `http://127.0.0.1:3000`으로 지정한다.
 
 ### 다른 방법
