@@ -153,6 +153,8 @@ npm start
 npm run booth
 ```
 
+Windows에서는 폴더 안의 **`start-booth.bat`을 더블클릭**해도 같은 동작을 한다. 처음 실행이면 `npm install`도 알아서 한다. 바탕화면에 두고 싶으면 파일을 옮기지 말고 우클릭 → 바로 가기 만들기를 쓴다.
+
 - 외부 주소(`PUBLIC_BASE_URL`)는 `config.yml`의 `hostname`에서 자동으로 읽는다.
 - cloudflared 실행 파일은 `CLOUDFLARED` 환경 변수에 넣은 경로를 먼저 쓰고, 없으면 다운로드 폴더의 `cloudflared-windows-amd64.exe`, 그다음 PATH에서 찾는다.
 - 터널 로그는 `[tunnel]`이 붙어서 같은 창에 나온다. `Ctrl+C` 한 번이면 둘 다 꺼진다.
