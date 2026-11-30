@@ -3,6 +3,7 @@ const app = document.querySelector('.app');
 const video = $('video');
 
 const JPEG_QUALITY = 0.95;
+const UPLOAD_TRIES = 3; // 연결이 끊겼을 때 자동으로 다시 보내는 횟수(첫 시도 포함)
 // 결과물은 항상 1장, A4 가로(297x210mm) 300dpi.
 const PAGE = [3508, 2480];
 const PAGE_ASPECT = PAGE[0] / PAGE[1];
@@ -317,13 +318,7 @@ $('save').addEventListener('click', async () => {
   $('save').disabled = true;
   $('review-msg').textContent = '저장하는 중…';
   try {
-    const res = await fetch('/api/photos', {
-      method: 'POST',
-      headers: { 'Content-Type': 'image/jpeg' },
-      body: blob,
-    });
-    if (!res.ok) throw new Error(res.status);
-    const photo = await res.json();
+    const photo = await upload(blob);
     $('qr').src = photo.qrUrl;
     $('page-link').href = photo.pageUrl;
     $('page-link').textContent = photo.pageUrl.replace(/^https?:\/\//, '');
@@ -334,6 +329,25 @@ $('save').addEventListener('click', async () => {
     $('save').disabled = false;
   }
 });
+
+// 연결이 중간에 끊기면 몇 번 더 보낸다. 서버가 거절한 경우(4xx)는 다시 보내도 같으므로 바로 포기한다.
+async function upload(body) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch('/api/photos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/jpeg' },
+        body,
+      });
+      if (res.ok) return await res.json();
+      throw Object.assign(new Error(String(res.status)), { final: res.status < 500 });
+    } catch (err) {
+      if (err.final || attempt >= UPLOAD_TRIES) throw err;
+      $('review-msg').textContent = `연결이 끊겨서 다시 보내는 중… (${attempt + 1}/${UPLOAD_TRIES})`;
+      await sleep(1000 * attempt);
+    }
+  }
+}
 
 function restart() {
   blob = null;
