@@ -41,7 +41,11 @@ console.log(`[booth] 외부 주소: ${process.env.PUBLIC_BASE_URL || '(없음 �
 
 const bin = findCloudflared();
 console.log(`[booth] 터널 실행: ${bin}`);
-const tunnel = spawn(bin, ['tunnel', '--config', configPath, 'run'], { stdio: ['ignore', 'pipe', 'pipe'] });
+// 기본 QUIC(UDP) 연결은 일부 네트워크에서 업로드가 중간에 끊긴다. HTTP/2(TCP)로 고정한다.
+const tunnel = spawn(bin, ['tunnel', '--config', configPath, 'run'], {
+  stdio: ['ignore', 'pipe', 'pipe'],
+  env: { ...process.env, TUNNEL_TRANSPORT_PROTOCOL: process.env.TUNNEL_TRANSPORT_PROTOCOL || 'http2' },
+});
 
 let stopping = false;
 const relay = (stream) => {

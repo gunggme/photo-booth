@@ -186,6 +186,7 @@ Windows에서는 폴더 안의 **`start-booth.bat`을 더블클릭**해도 같�
 - **"카메라 권한이 꺼져 있어요"** — 브라우저 주소창의 사이트 설정에서 카메라를 허용하고 새로고침한다.
 - **QR을 찍었는데 안 열린다** — QR 아래 표시된 주소가 `localhost`나 예전 터널 주소인지 본다. 그렇다면 `PUBLIC_BASE_URL`을 지금 터널 주소로 넣고 서버를 다시 켠다.
 - **터널 주소가 502 / 연결 오류** — 서버가 꺼져 있거나 포트가 다르다. `npm start` 창이 살아 있는지, 터널 명령의 포트가 서버 포트와 같은지 본다.
+- **"저장하지 못했어요"가 뜨고 터널 로그에 `Incoming request ended abruptly: context canceled`** — 업로드가 터널을 지나다 끊긴 것이다. 서버 컴퓨터에서 촬영한다면 `http://localhost:3000`으로 열어서 찍는다(업로드가 터널을 안 거친다). `npm run booth`는 터널을 HTTP/2로 고정해서 켠다. 터널을 직접 켠다면 `config.yml`에 `protocol: http2`를 추가한다.
 - **`node` / `cloudflared` 명령을 못 찾는다 (Windows)** — 설치 후 터미널을 새로 연다.
 - **`EADDRINUSE`** — 3000번 포트를 다른 프로그램이 쓰고 있다. `PORT`를 바꿔서 켠다.
 
